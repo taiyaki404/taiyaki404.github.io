@@ -16,6 +16,7 @@
       line-height: 1.8;
     }
 
+    /* ヘッダー */
     header {
       background-color: #333;
       color: white;
@@ -32,6 +33,7 @@
       color: #ddd;
     }
 
+    /* メイン */
     main {
       max-width: 900px;
       margin: 40px auto;
@@ -54,7 +56,7 @@
       margin-top: 25px;
     }
 
-    /* 画像 */
+    /* プロフィール画像 */
     .profile-image {
       width: 180px;
       height: 180px;
@@ -62,21 +64,7 @@
       border-radius: 50%;
     }
 
-    .work-image {
-      width: 100%;
-      max-width: 500px;
-      border-radius: 10px;
-    }
-
-    /* 動画 */
-    .video {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border: none;
-      border-radius: 10px;
-    }
-
-    /* 表 */
+    /* 経歴 */
     table {
       width: 100%;
       border-collapse: collapse;
@@ -88,6 +76,46 @@
       text-align: left;
     }
 
+    /* うんたねこ */
+    .untaneko-section {
+      background-color: #fff9df;
+      border: 2px solid #ffcf32;
+      text-align: center;
+    }
+
+    .untaneko-section h2 {
+      color: #d99b00;
+      border-bottom: 2px solid #ffcf32;
+    }
+
+    .untaneko-image {
+      display: block;
+      width: 100%;
+      max-width: 750px;
+      height: auto;
+      margin: 20px auto;
+      border-radius: 10px;
+    }
+
+    .untaneko-description {
+      max-width: 650px;
+      margin: 20px auto;
+      text-align: left;
+    }
+
+    .untaneko-section h3 {
+      color: #d99b00;
+    }
+
+    /* YouTube動画 */
+    .video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: none;
+      border-radius: 10px;
+    }
+
+    /* フッター */
     footer {
       text-align: center;
       padding: 25px;
@@ -122,18 +150,17 @@
 
   <main>
 
-    <!-- About -->
+    <!-- ① 自己紹介 -->
     <section>
       <h2>About</h2>
-      <p>
-        野球とうんたねこがすきです
-        大学ではアプリケーション開発、Webデザイン全般を学びたいと思っています。
-      </p>
-    </section>
 
-    <!-- Profile -->
-    <section>
-      <h2>Profile</h2>
+      <p>
+        野球とうんたねこがすきです。
+        大学ではアプリケーション開発や
+        Webデザイン全般を学びたいと思っています。
+      </p>
+
+      <h3>Profile</h3>
 
       <img src="images/profile.jpg"
            alt="プロフィール画像"
@@ -147,47 +174,90 @@
 
       <h3>Like</h3>
       <p>野球観戦</p>
-    　<p>カフェ巡り</p>
+      <p>カフェ巡り</p>
       <p>ゲーム</p>
     </section>
 
-    <!-- History -->
+
+    <!-- ② 経歴 -->
     <section>
       <h2>History</h2>
 
       <table>
         <tr>
           <th>2025年</th>
-          <td>学校法人角川ドワンゴ学園 N高等学校 卒業</td>
+          <td>
+            学校法人角川ドワンゴ学園
+            <a href="https://nnn.ed.jp/">
+              N高等学校
+            </a>
+            卒業
+          </td>
         </tr>
+      </table>
     </section>
 
 
-    <!-- 動画 -->
-  
-<section>
-  <h2>Video Works</h2>
+    <!-- ③ うんたねこ紹介 -->
+    <section class="untaneko-section">
 
-  <h3>Movie</h3>
+      <h2>♡ Untaneko ♡</h2>
 
-  <iframe
-    class="video"
-    src="https://www.youtube.com/embed/U2TnoaI0A6I"
-    title="作品紹介動画"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allowfullscreen>
-  </iframe>
+      <img
+        src="images/untaneko.jpg"
+        alt="うんたねこのイラスト"
+        class="untaneko-image"
+      >
 
-  <p>すきなゆーちゅーばー☝</p>
-</section>
+      <div class="untaneko-description">
 
+        <h3>うんたねことは？</h3>
+
+        <p>
+          私の好きなキャラクター「うんたねこ」。
+          個性的でかわいらしい見た目と、
+          表情豊かなところがお気に入りです！
+        </p>
+
+        <p>
+          このポートフォリオでも、
+          うんたねこの魅力を紹介していきたいと思います。
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- ④ YouTube -->
+    <section>
+
+      <h2>YouTube</h2>
+
+      <h3>Favorite YouTuber</h3>
+
+      <iframe
+        class="video"
+        src="https://www.youtube.com/embed/U2TnoaI0A6I"
+        title="お気に入りのYouTube動画"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+
+      <p>すきなゆーちゅーばー☝</p>
+
+    </section>
 
   </main>
 
+  <!-- フッター -->
   <footer>
     <p>© 2026 taiyaki404</p>
   </footer>
+
+</body>
+</html>
 
 </body>
 </html>
