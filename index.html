@@ -2,216 +2,272 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>taiyaki404のポートフォリオ</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>taiyaki404 | Portfolio</title>
 
-  <!-- 丸くてかわいいフォント -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
 
   <style>
-    /* ページ全体 */
-    body {
+    * {
       margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
       font-family: 'Zen Maru Gothic', sans-serif;
-      background-color: #fff4c2;
-      color: #51402c;
-      line-height: 1.9;
+      background-color: #fff9e6;
+      color: #5b4935;
+      line-height: 1.8;
     }
 
     /* ヘッダー */
     header {
-      background-color: #ffca28;
-      color: #493514;
+      background: #ffcf40;
       text-align: center;
-      padding: 65px 20px;
-      border-bottom: 5px solid #f2b817;
+      padding: 65px 20px 55px;
+      border-bottom: 7px solid #f5b82e;
     }
 
     header h1 {
-      font-size: 46px;
-      font-weight: 900;
-      margin: 0;
-      letter-spacing: 3px;
+      font-size: 3rem;
+      color: #fff;
+      text-shadow: 3px 3px 0 #e6a928;
+      animation: fadeUp 1.2s ease both;
     }
 
     header p {
-      font-size: 16px;
-      margin-top: 5px;
+      color: #fff;
+      font-size: 1rem;
+      margin-top: 10px;
+      animation: fadeUp 1.5s ease both;
     }
 
     /* ナビゲーション */
     nav {
-      background-color: #fffdf3;
-      padding: 15px 10px;
-      text-align: center;
       position: sticky;
       top: 0;
       z-index: 10;
-      box-shadow: 0 3px 8px rgba(100, 70, 0, 0.08);
+      background: #fff0b8;
+      padding: 14px 10px;
+      text-align: center;
+      box-shadow: 0 3px 8px rgba(120, 90, 30, 0.08);
     }
 
     nav a {
       display: inline-block;
-      color: #9b7118;
+      color: #8b682e;
       text-decoration: none;
       font-weight: 700;
-      margin: 5px 12px;
-      transition: 0.2s;
+      margin: 5px 13px;
+      transition: 0.3s;
     }
 
     nav a:hover {
-      color: #edaa00;
-      transform: translateY(-2px);
+      color: #e99c18;
+      transform: translateY(-3px);
     }
 
-    /* メイン */
-    main {
-      max-width: 900px;
-      margin: 40px auto;
-      padding: 0 20px;
-    }
-
+    /* 共通セクション */
     section {
-      background-color: #fffefa;
-      padding: 35px;
-      margin-bottom: 30px;
+      max-width: 850px;
+      margin: 45px auto;
+      padding: 40px 35px;
+      background: #fff;
       border-radius: 25px;
-      box-shadow: 0 5px 15px rgba(150, 110, 20, 0.08);
-      scroll-margin-top: 80px;
+      box-shadow: 0 5px 18px rgba(150, 110, 30, 0.09);
+      scroll-margin-top: 85px;
     }
 
-    h2 {
-      color: #d99b00;
-      font-size: 27px;
-      font-weight: 900;
-      border-bottom: 3px dashed #ffda70;
-      padding-bottom: 10px;
+    section h2 {
+      color: #e9a923;
+      font-size: 1.8rem;
+      text-align: center;
+      margin-bottom: 25px;
     }
 
-    h3 {
-      color: #b98416;
-      margin-top: 25px;
+    /* スクロール時の表示アニメーション */
+    .fade-section {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
     }
 
-    /* 自己紹介 */
+    .fade-section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* About */
+    .profile {
+      text-align: center;
+    }
+
     .profile-image {
       width: 180px;
       height: 180px;
       object-fit: cover;
       border-radius: 50%;
-      border: 5px solid #ffda70;
+      border: 6px solid #ffe08a;
+      margin-bottom: 18px;
     }
 
-    .profile-list {
-      padding-left: 25px;
+    .profile-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #d99b20;
+      margin-bottom: 12px;
     }
 
-    .profile-list li::marker {
-      color: #e9ae20;
+    .profile-info {
+      margin-top: 18px;
+      background: #fff8df;
+      border-radius: 18px;
+      padding: 18px;
+      display: inline-block;
+      text-align: left;
     }
 
     /* うんたねこ */
     .untaneko-section {
-      background-color: #fff6d8;
-      border: 3px solid #ffcf32;
+      background: #fff3bd;
       text-align: center;
     }
 
     .untaneko-section h2 {
-      color: #d99b00;
+      color: #d99b20;
+      animation: float 2.5s ease-in-out infinite;
     }
 
     .untaneko-image {
-      display: block;
-      width: 100%;
-      max-width: 750px;
-      height: auto;
-      margin: 25px auto;
-      border-radius: 15px;
+      width: 230px;
+      max-width: 100%;
+      border-radius: 22px;
+      margin: 10px 0 20px;
+      box-shadow: 0 5px 12px rgba(120, 90, 30, 0.12);
     }
 
-    .untaneko-description {
-      max-width: 650px;
-      margin: 20px auto;
-      text-align: left;
+    .more-text {
+      display: none;
+      margin-top: 15px;
+      padding: 15px;
+      background: #fff;
+      border-radius: 15px;
+      animation: fadeUp 0.5s ease;
     }
 
-    .untaneko-description p {
-      background-color: #fffdf3;
-      padding: 18px;
-      border-radius: 15px;
+    .more-button {
+      border: none;
+      background: #ffca3a;
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 11px 25px;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: 0.3s;
+    }
+
+    .more-button:hover {
+      background: #f0ad20;
+      transform: scale(1.05);
     }
 
     /* YouTube */
-    .video {
+    .youtube-box {
+      position: relative;
       width: 100%;
-      aspect-ratio: 16 / 9;
+      padding-top: 56.25%;
+      overflow: hidden;
+      border-radius: 18px;
+    }
+
+    .youtube-box iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       border: none;
-      border-radius: 15px;
     }
 
     /* History */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background-color: #fffdf3;
-      border-radius: 12px;
-      overflow: hidden;
+    .history-list {
+      border-left: 4px solid #ffd45c;
+      padding-left: 22px;
+      margin-left: 10px;
     }
 
-    th, td {
-      border-bottom: 1px solid #f5e4b5;
-      padding: 15px;
-      text-align: left;
+    .history-item {
+      margin-bottom: 18px;
     }
 
-    th {
-      color: #b98416;
-      white-space: nowrap;
-    }
-
-    a {
-      color: #d99b00;
+    .history-year {
+      color: #d99b20;
+      font-weight: 700;
+      font-size: 1.1rem;
     }
 
     /* フッター */
     footer {
       text-align: center;
-      padding: 30px;
-      background-color: #ffca28;
-      color: #493514;
-      font-weight: 700;
+      padding: 30px 15px;
+      background: #ffcf40;
+      color: #fff;
+      margin-top: 60px;
+      font-size: 0.9rem;
     }
 
-    /* スマートフォン対応 */
+    /* アニメーション */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    /* スマホ対応 */
     @media (max-width: 600px) {
-      header {
-        padding: 45px 15px;
-      }
-
       header h1 {
-        font-size: 34px;
-      }
-
-      nav a {
-        margin: 4px 7px;
-        font-size: 13px;
+        font-size: 2.2rem;
       }
 
       section {
-        padding: 22px;
+        margin: 25px 15px;
+        padding: 30px 20px;
       }
 
-      h2 {
-        font-size: 23px;
+      nav a {
+        margin: 5px 8px;
+        font-size: 0.9rem;
       }
 
-      th, td {
-        padding: 10px;
-        font-size: 14px;
+      .profile-image {
+        width: 150px;
+        height: 150px;
       }
     }
   </style>
@@ -219,13 +275,11 @@
 
 <body>
 
-  <!-- トップ -->
   <header>
     <h1>taiyaki404</h1>
-    <p>♡ My Portfolio ♡</p>
+    <p>Welcome to my portfolio ! ☁️</p>
   </header>
 
-  <!-- メニュー -->
   <nav>
     <a href="#about">About</a>
     <a href="#untaneko">Untaneko</a>
@@ -233,110 +287,124 @@
     <a href="#history">History</a>
   </nav>
 
-  <main>
+  <!-- About -->
+  <section id="about" class="fade-section">
+    <h2>About Me ♡</h2>
 
-    <!-- ① 自己紹介 -->
-    <section id="about">
-      <h2>♡ About</h2>
+    <div class="profile">
+      <img src="profile.jpg" alt="プロフィール写真" class="profile-image">
+
+      <p class="profile-name">Sora</p>
 
       <p>
-        野球とうんたねこがすきです。
-        大学ではアプリケーション開発や
-        Webデザイン全般を学びたいと思っています。
+        野球とうんたねこがすきです。<br>
+        大学ではアプリケーション開発やWebデザイン全般を
+        学びたいと思っています。
       </p>
 
-      <h3>Profile</h3>
-
-     <img src="profile.jpg"
-     alt="プロフィール画像"
-     class="profile-image">
-      
-      <ul class="profile-list">
-        <li>Sora (taiyaki404)</li>
-        <li>Fukuoka</li>
-        <li>University</li>
-      </ul>
-
-      <h3>Like ♡</h3>
-      <p>⚾ 野球観戦</p>
-      <p>☕ カフェ巡り</p>
-      <p>🎮 ゲーム</p>
-    </section>
-
-
-    <!-- ② うんたねこ紹介 -->
-    <section id="untaneko" class="untaneko-section">
-
-      <h2>♡ Untaneko ♡</h2>
-
-      <img
-  src="untaneko.jpg"
-  alt="うんたねこのイラスト"
-  class="untaneko-image"
->
-
-      <div class="untaneko-description">
-
-        <h3>うんたねことは？</h3>
-
-        <p>
-          だいすきなうんたねこ☝
-          うんたねこは子供のようにとても無邪気で
-          天真らんまんです。
-        </p>
-
+      <div class="profile-info">
+        <p><strong>Name：</strong>Sora</p>
+        <p><strong>From：</strong>Fukuoka</p>
+        <p><strong>Occupation：</strong>University Student</p>
+        <p><strong>Likes：</strong>野球観戦・カフェ巡り・ゲーム</p>
       </div>
+    </div>
+  </section>
 
-    </section>
+  <!-- Untaneko -->
+  <section id="untaneko" class="untaneko-section fade-section">
+    <h2>♡ Untaneko ♡</h2>
 
+    <img src="untaneko.jpg" alt="うんたねこ" class="untaneko-image">
 
-    <!-- ③ YouTube -->
-    <section id="youtube">
+    <p>
+      私の好きな「うんたねこ」！<br>
+      かわいらしいところがお気に入りです ♡
+    </p>
 
-      <h2>♡ YouTube</h2>
+    <div id="moreText" class="more-text">
+      <p>
+        うんたねこは、見ているだけで癒やされる存在です。
+        これからもお気に入りのものとして紹介していきたいです！
+      </p>
+    </div>
 
-      <h3>Favorite YouTuber</h3>
+    <button class="more-button" id="moreButton" onclick="showMore()">
+      もっと見る ▼
+    </button>
+  </section>
 
+  <!-- YouTube -->
+  <section id="youtube" class="fade-section">
+    <h2>My Favorite Video ♡</h2>
+
+    <p style="text-align:center; margin-bottom:20px;">
+      お気に入りのYouTube動画を紹介します！
+    </p>
+
+    <div class="youtube-box">
       <iframe
-        class="video"
         src="https://www.youtube.com/embed/U2TnoaI0A6I"
-        title="お気に入りのYouTube動画"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin"
+        title="YouTube video"
         allowfullscreen>
       </iframe>
+    </div>
+  </section>
 
-      <p>すきなゆーちゅーばー☝</p>
+  <!-- History -->
+  <section id="history" class="fade-section">
+    <h2>History ✧</h2>
 
-    </section>
+    <div class="history-list">
+      <div class="history-item">
+        <p class="history-year">2025</p>
+        <p>高校卒業（N高等学校）</p>
+      </div>
 
+      <div class="history-item">
+        <p class="history-year">2026</p>
+        <p>大学でWebデザインやアプリケーション開発を学ぶ</p>
+      </div>
+    </div>
+  </section>
 
-    <!-- ④ 経歴 -->
-    <section id="history">
-
-      <h2>♡ History</h2>
-
-      <table>
-        <tr>
-          <th>2025年</th>
-          <td>
-            学校法人角川ドワンゴ学園
-            <a href="https://nnn.ed.jp/">
-              N高等学校
-            </a>
-            卒業
-          </td>
-        </tr>
-      </table>
-
-    </section>
-
-  </main>
-
-  <!-- フッター -->
   <footer>
-    <p>♡ © 2026 taiyaki404 ♡</p>
+    <p>© 2026 taiyaki404</p>
+    <p>Thank you for visiting ! ♡</p>
   </footer>
+
+  <script>
+    // 「もっと見る」ボタン
+    function showMore() {
+      const text = document.getElementById("moreText");
+      const button = document.getElementById("moreButton");
+
+      if (text.style.display === "block") {
+        text.style.display = "none";
+        button.textContent = "もっと見る ▼";
+      } else {
+        text.style.display = "block";
+        button.textContent = "閉じる ▲";
+      }
+    }
+
+    // スクロールするとセクションがふわっと表示される
+    const sections = document.querySelectorAll(".fade-section");
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+        }
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    sections.forEach((section) => {
+      observer.observe(section);
+    });
+  </script>
 
 </body>
 </html>
