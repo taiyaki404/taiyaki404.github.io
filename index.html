@@ -6,31 +6,65 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>taiyaki404のポートフォリオ</title>
 
+  <!-- 丸くてかわいいフォント -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+
   <style>
     /* ページ全体 */
     body {
       margin: 0;
-      font-family: sans-serif;
-      background-color: #f8f8f8;
-      color: #333;
-      line-height: 1.8;
+      font-family: 'Zen Maru Gothic', sans-serif;
+      background-color: #fff4c2;
+      color: #51402c;
+      line-height: 1.9;
     }
 
     /* ヘッダー */
     header {
-      background-color: #333;
-      color: white;
+      background-color: #ffca28;
+      color: #493514;
       text-align: center;
-      padding: 60px 20px;
+      padding: 65px 20px;
+      border-bottom: 5px solid #f2b817;
     }
 
     header h1 {
-      font-size: 40px;
+      font-size: 46px;
+      font-weight: 900;
       margin: 0;
+      letter-spacing: 3px;
     }
 
     header p {
-      color: #ddd;
+      font-size: 16px;
+      margin-top: 5px;
+    }
+
+    /* ナビゲーション */
+    nav {
+      background-color: #fffdf3;
+      padding: 15px 10px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 3px 8px rgba(100, 70, 0, 0.08);
+    }
+
+    nav a {
+      display: inline-block;
+      color: #9b7118;
+      text-decoration: none;
+      font-weight: 700;
+      margin: 5px 12px;
+      transition: 0.2s;
+    }
+
+    nav a:hover {
+      color: #edaa00;
+      transform: translateY(-2px);
     }
 
     /* メイン */
@@ -41,51 +75,53 @@
     }
 
     section {
-      background: white;
-      padding: 30px;
-      margin-bottom: 25px;
-      border-radius: 12px;
+      background-color: #fffefa;
+      padding: 35px;
+      margin-bottom: 30px;
+      border-radius: 25px;
+      box-shadow: 0 5px 15px rgba(150, 110, 20, 0.08);
+      scroll-margin-top: 80px;
     }
 
     h2 {
-      border-bottom: 2px solid #ddd;
+      color: #d99b00;
+      font-size: 27px;
+      font-weight: 900;
+      border-bottom: 3px dashed #ffda70;
       padding-bottom: 10px;
     }
 
     h3 {
+      color: #b98416;
       margin-top: 25px;
     }
 
-    /* プロフィール画像 */
+    /* 自己紹介 */
     .profile-image {
       width: 180px;
       height: 180px;
       object-fit: cover;
       border-radius: 50%;
+      border: 5px solid #ffda70;
     }
 
-    /* 経歴 */
-    table {
-      width: 100%;
-      border-collapse: collapse;
+    .profile-list {
+      padding-left: 25px;
     }
 
-    th, td {
-      border-bottom: 1px solid #ddd;
-      padding: 12px;
-      text-align: left;
+    .profile-list li::marker {
+      color: #e9ae20;
     }
 
     /* うんたねこ */
     .untaneko-section {
-      background-color: #fff9df;
-      border: 2px solid #ffcf32;
+      background-color: #fff6d8;
+      border: 3px solid #ffcf32;
       text-align: center;
     }
 
     .untaneko-section h2 {
       color: #d99b00;
-      border-bottom: 2px solid #ffcf32;
     }
 
     .untaneko-image {
@@ -93,8 +129,8 @@
       width: 100%;
       max-width: 750px;
       height: auto;
-      margin: 20px auto;
-      border-radius: 10px;
+      margin: 25px auto;
+      border-radius: 15px;
     }
 
     .untaneko-description {
@@ -103,38 +139,79 @@
       text-align: left;
     }
 
-    .untaneko-section h3 {
-      color: #d99b00;
+    .untaneko-description p {
+      background-color: #fffdf3;
+      padding: 18px;
+      border-radius: 15px;
     }
 
-    /* YouTube動画 */
+    /* YouTube */
     .video {
       width: 100%;
       aspect-ratio: 16 / 9;
       border: none;
-      border-radius: 10px;
+      border-radius: 15px;
+    }
+
+    /* History */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #fffdf3;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border-bottom: 1px solid #f5e4b5;
+      padding: 15px;
+      text-align: left;
+    }
+
+    th {
+      color: #b98416;
+      white-space: nowrap;
+    }
+
+    a {
+      color: #d99b00;
     }
 
     /* フッター */
     footer {
       text-align: center;
-      padding: 25px;
-      background-color: #333;
-      color: white;
+      padding: 30px;
+      background-color: #ffca28;
+      color: #493514;
+      font-weight: 700;
     }
 
     /* スマートフォン対応 */
     @media (max-width: 600px) {
+      header {
+        padding: 45px 15px;
+      }
+
       header h1 {
-        font-size: 30px;
+        font-size: 34px;
+      }
+
+      nav a {
+        margin: 4px 7px;
+        font-size: 13px;
       }
 
       section {
-        padding: 20px;
+        padding: 22px;
+      }
+
+      h2 {
+        font-size: 23px;
       }
 
       th, td {
-        padding: 8px;
+        padding: 10px;
+        font-size: 14px;
       }
     }
   </style>
@@ -145,14 +222,22 @@
   <!-- トップ -->
   <header>
     <h1>taiyaki404</h1>
-    <p>My Portfolio</p>
+    <p>♡ My Portfolio ♡</p>
   </header>
+
+  <!-- メニュー -->
+  <nav>
+    <a href="#about">About</a>
+    <a href="#untaneko">Untaneko</a>
+    <a href="#youtube">YouTube</a>
+    <a href="#history">History</a>
+  </nav>
 
   <main>
 
     <!-- ① 自己紹介 -->
-    <section>
-      <h2>About</h2>
+    <section id="about">
+      <h2>♡ About</h2>
 
       <p>
         野球とうんたねこがすきです。
@@ -166,40 +251,21 @@
            alt="プロフィール画像"
            class="profile-image">
 
-      <ul>
+      <ul class="profile-list">
         <li>Sora (taiyaki404)</li>
         <li>Fukuoka</li>
         <li>University</li>
       </ul>
 
-      <h3>Like</h3>
-      <p>野球観戦</p>
-      <p>カフェ巡り</p>
-      <p>ゲーム</p>
+      <h3>Like ♡</h3>
+      <p>⚾ 野球観戦</p>
+      <p>☕ カフェ巡り</p>
+      <p>🎮 ゲーム</p>
     </section>
 
 
-    <!-- ② 経歴 -->
-    <section>
-      <h2>History</h2>
-
-      <table>
-        <tr>
-          <th>2025年</th>
-          <td>
-            学校法人角川ドワンゴ学園
-            <a href="https://nnn.ed.jp/">
-              N高等学校
-            </a>
-            卒業
-          </td>
-        </tr>
-      </table>
-    </section>
-
-
-    <!-- ③ うんたねこ紹介 -->
-    <section class="untaneko-section">
+    <!-- ② うんたねこ紹介 -->
+    <section id="untaneko" class="untaneko-section">
 
       <h2>♡ Untaneko ♡</h2>
 
@@ -214,7 +280,8 @@
         <h3>うんたねことは？</h3>
 
         <p>
-          うんたねこは子供のようにとても無邪気で天真らんまんです。
+          うんたねこは子供のようにとても無邪気で
+          天真らんまんです。
         </p>
 
       </div>
@@ -222,10 +289,10 @@
     </section>
 
 
-    <!-- ④ YouTube -->
-    <section>
+    <!-- ③ YouTube -->
+    <section id="youtube">
 
-      <h2>YouTube</h2>
+      <h2>♡ YouTube</h2>
 
       <h3>Favorite YouTuber</h3>
 
@@ -242,15 +309,33 @@
 
     </section>
 
+
+    <!-- ④ 経歴 -->
+    <section id="history">
+
+      <h2>♡ History</h2>
+
+      <table>
+        <tr>
+          <th>2025年</th>
+          <td>
+            学校法人角川ドワンゴ学園
+            <a href="https://nnn.ed.jp/">
+              N高等学校
+            </a>
+            卒業
+          </td>
+        </tr>
+      </table>
+
+    </section>
+
   </main>
 
   <!-- フッター -->
   <footer>
-    <p>© 2026 taiyaki404</p>
+    <p>♡ © 2026 taiyaki404 ♡</p>
   </footer>
-
-</body>
-</html>
 
 </body>
 </html>
