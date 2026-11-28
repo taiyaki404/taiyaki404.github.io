@@ -1,11 +1,205 @@
+
 <!DOCTYPE html>
 <html lang="ja">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ハンドルネームのポートフォリオ</title>
-  </head>
-  <body>
-    <h1>ハンドルネーム</h1>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>taiyaki404のポートフォリオ</title>
+
+  <style>
+    /* ページ全体 */
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background-color: #f8f8f8;
+      color: #333;
+      line-height: 1.8;
+    }
+
+    header {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    header h1 {
+      font-size: 40px;
+      margin: 0;
+    }
+
+    header p {
+      color: #ddd;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    section {
+      background: white;
+      padding: 30px;
+      margin-bottom: 25px;
+      border-radius: 12px;
+    }
+
+    h2 {
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 10px;
+    }
+
+    h3 {
+      margin-top: 25px;
+    }
+
+    /* 画像 */
+    .profile-image {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .work-image {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 10px;
+    }
+
+    /* 動画 */
+    .video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: none;
+      border-radius: 10px;
+    }
+
+    /* 表 */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border-bottom: 1px solid #ddd;
+      padding: 12px;
+      text-align: left;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background-color: #333;
+      color: white;
+    }
+
+    /* スマートフォン対応 */
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 30px;
+      }
+
+      section {
+        padding: 20px;
+      }
+
+      th, td {
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- トップ -->
+  <header>
+    <h1>taiyaki404</h1>
+    <p>My Portfolio</p>
+  </header>
+
+  <main>
+
+    <!-- About -->
+    <section>
+      <h2>About</h2>
+      <p>
+        簡単な自己紹介やアピール。
+        どんなことができるのか、
+        これからどんなことに挑戦したいのかを紹介します。
+      </p>
+    </section>
+
+    <!-- Profile -->
+    <section>
+      <h2>Profile</h2>
+
+      <img src="images/profile.jpg"
+           alt="プロフィール画像"
+           class="profile-image">
+
+      <ul>
+        <li>Sora (taiyaki404)</li>
+        <li>Fukuoka</li>
+        <li>University</li>
+      </ul>
+
+      <h3>Like</h3>
+      <p>MARVEL</p>
+      <p>うんたねこ</p>
+    </section>
+
+    <!-- History -->
+    <section>
+      <h2>History</h2>
+
+      <table>
+        <tr>
+          <th>2025年</th>
+          <td>学校法人角川ドワンゴ学園 N高等学校 卒業</td>
+        </tr>
+        <tr>
+          <th>20XX年</th>
+          <td>表彰、受賞歴、メディア掲載記事など</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- Works：画像 -->
+    <section>
+      <h2>Works</h2>
+      <h3>Image Works</h3>
+
+      <img src="images/work1.jpg"
+           alt="制作した作品"
+           class="work-image">
+
+      <p>ここに作品のタイトルや説明を入れます。</p>
+    </section>
+
+    <!-- 動画 -->
+    <section>
+      <h2>Video Works</h2>
+
+      <h3>Movie</h3>
+
+      <iframe
+        class="video"
+        src="https://www.youtube.com/embed/動画ID"
+        title="作品紹介動画"
+        allowfullscreen>
+      </iframe>
+
+      <p>動画作品の説明をここに入れます。</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 taiyaki404</p>
+  </footer>
+
+</body>
 </html>
